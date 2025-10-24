@@ -1,0 +1,270 @@
+:root {
+  --bg: #0f1220;
+  --panel: #171a2c;
+  --accent: #7cc5ff;
+  --ok: #7cffca;
+  --warn: #ffd166;
+  --bad: #ff6b6b;
+  --text: #e9eef7;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #252848;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 16px;
+  padding: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #242846;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 30px #0003;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pill {
+  padding: 6px 10px;
+  border: 1px solid #2b3156;
+  border-radius: 999px;
+  background: #121428;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat b {
+  font-size: 18px;
+}
+
+.muted {
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+button {
+  border: none;
+  background: #1c2246;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid #2b3156;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+button:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: linear-gradient(180deg, #22306b, #1a275a);
+  border-color: #2d3c79;
+}
+
+.danger {
+  background: linear-gradient(180deg, #5a1a2a, #441425);
+  border-color: #7a2d44;
+}
+
+select,
+input[type="number"] {
+  background: #0c1024;
+  border: 1px solid #20264a;
+  border-radius: 10px;
+  color: var(--text);
+  padding: 8px;
+}
+
+label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+canvas.chart {
+  width: 100%;
+  height: 260px;
+  background: #0c1024;
+  border: 1px solid #20264a;
+  border-radius: 12px;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mini {
+  background: #0c1024;
+  border: 1px solid #20264a;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.mini canvas {
+  width: 100%;
+  height: 80px;
+}
+
+.mini h4 {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.log {
+  height: 200px;
+  overflow: auto;
+  font-size: 12px;
+  background: #0c1024;
+  border: 1px solid #20264a;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid #2b3156;
+  border-radius: 8px;
+}
+
+.green {
+  color: var(--ok);
+}
+.yellow {
+  color: var(--warn);
+}
+.red {
+  color: var(--bad);
+}
+
+dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  background: #141832;
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: #0008;
+}
+
+.hint {
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.kv div {
+  padding: 4px 0;
+  border-bottom: 1px dashed #2b3156;
+}
+
+.kv div:nth-child(2n) {
+  opacity: 0.85;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticker-pill {
+  padding: 4px 8px;
+  border: 1px solid #2b3156;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.active {
+  outline: 2px solid #2d3c79;
+}
+
+/* 📰 新聞用デザイン */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.news-card {
+  background: #0c1024;
+  border: 1px solid #20264a;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.badge.good {
+  color: #76ffb3;
+  border-color: #3a8f6b;
+}
+.badge.bad {
+  color: #ffd166;
+  border-color: #aa8540;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}

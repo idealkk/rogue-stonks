@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RogueStonks — 架空株ローグライク</title>
+
+    <!-- CSS（ルート直下にある前提） -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- favicon404回避（任意） -->
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <h1>RogueStonks v1.0</h1>
+      <span class="pill" id="speedPill">Tick = 1200ms / 1日</span>
+      <span class="pill">業界投資・イベント改善版</span>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <div
+          class="row"
+          style="justify-content: space-between; margin-bottom: 8px"
+        >
+          <div class="row" style="gap: 20px">
+            <div class="stat">
+              <span class="muted">銘柄</span><b id="ticker">-</b>
+            </div>
+            <div class="stat">
+              <span class="muted">価格</span><b id="price">-</b>
+            </div>
+            <div class="stat">
+              <span class="muted">保有株数</span><b id="shares">0</b>
+            </div>
+            <div class="stat">
+              <span class="muted">現金</span><b id="cash">-</b>
+            </div>
+            <div class="stat">
+              <span class="muted">純資産（総計）</span><b id="net">-</b>
+            </div>
+            <div class="stat">
+              <span class="muted">月</span><b id="period">-</b>
+            </div>
+          </div>
+          <div class="row">
+            <button id="reset">↻ リセット</button>
+          </div>
+        </div>
+
+        <div class="row" style="margin: 8px 0 12px">
+          <label>
+            銘柄選択
+            <select id="stockSelect"></select>
+          </label>
+          <label>
+            数量
+            <input
+              id="qty"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              style="width: 100px"
+            />
+          </label>
+          <label>
+            速度
+            <select id="speed">
+              <option value="1600">ゆっくり</option>
+              <option value="1200" selected>ふつう（デフォルト）</option>
+              <option value="800">やや速い</option>
+              <option value="600">速い</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- メインチャート -->
+        <canvas id="chart" class="chart" width="900" height="280"></canvas>
+
+        <!-- ミニチャート -->
+        <div id="miniGrid" class="mini-grid"></div>
+
+        <div class="footer">
+          <div class="row">
+            <button id="buy">買い</button>
+            <button id="sell">売り</button>
+            <button id="allin" class="primary">ALL-IN</button>
+            <button id="panic" class="danger">PANIC SELL</button>
+          </div>
+          <div class="row">
+            <span class="badge">手数料: 0.2%</span>
+            <span class="badge">スリッページ: ±0.1%</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card right">
+        <div>
+          <h3>イベント</h3>
+          <div class="kv" id="eventBox"></div>
+        </div>
+
+        <div>
+          <h3>ポートフォリオ</h3>
+          <div id="pf"></div>
+        </div>
+
+        <div>
+          <h3>ログ</h3>
+          <div class="log" id="log"></div>
+        </div>
+
+        <div>
+          <h3>ベスト</h3>
+          <div class="hint">ベスト：<span id="best">-</span></div>
+        </div>
+
+        <div>
+          <h3>能力（有効中）</h3>
+          <div id="buffs" class="hint">—</div>
+        </div>
+
+        <!-- 業界投資パネル -->
+        <div>
+          <h3>業界投資</h3>
+          <div class="hint" style="margin: 4px 0 10px">
+            業界に投資すると、その業界の株が<b>上がりやすく</b>なります（永続効果）。<br />
+            投資のたびに<b>次回のコストが増加</b>します。
+          </div>
+          <div id="investPanel" class="hint">
+            <div>ロード中...</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 新聞ダイアログ -->
+    <dialog id="newspaper">
+      <h2>📈 経済ニュース</h2>
+      <div id="macroNews" class="hint"></div>
+
+      <h3 style="margin-top: 12px">銘柄ガイド</h3>
+      <div id="stockGuide"></div>
+
+      <div style="text-align: right; margin-top: 12px">
+        <button id="newsClose" class="primary">OK</button>
+      </div>
+    </dialog>
+
+    <!-- イベントダイアログ -->
+    <dialog id="eventPopup">
+      <h3 id="evTitle">イベント</h3>
+      <p id="evDesc" class="hint"></p>
+      <div class="kv" id="evStats"></div>
+      <div style="text-align: right; margin-top: 10px">
+        <button id="evClose" class="primary">OK</button>
+      </div>
+    </dialog>
+
+    <!-- 能力アイテム ドラフト -->
+    <dialog id="perkDraft">
+      <h3 style="margin: 0 0 8px">能力アイテムの選択</h3>
+      <p class="hint" style="margin: 8px 0">
+        3つから1つ選んで適用（効果は永続）。ダイアログ中はゲームが停止します。
+      </p>
+      <div
+        id="perkOptions"
+        class="row"
+        style="gap: 10px; flex-wrap: wrap"
+      ></div>
+      <div class="row" style="justify-content: flex-end; margin-top: 10px">
+        <button id="skipPerk">今回はスキップ</button>
+      </div>
+    </dialog>
+
+    <!-- ✅ ここが修正ポイント：/src/main.js を読み込む -->
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
